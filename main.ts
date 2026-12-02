@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // All limits count deterministic automaton work, never elapsed time.
-const CAP = 257, TOTAL = 1200000000;
+const CAP = 257, TOTAL = 850000000;
 function parse(text) {
   const a = text.replace(/\r/g, '').split('\n');
   let h = -1, dims;
@@ -266,7 +266,7 @@ class Solver {
         const unknown=unknownCount(g);
         const configIndex=unknown<1200?2:unknown<2500?1:(state.variantBase+state.chunks)%configs.length;
         const activeConfig=configs[configIndex];this.damping=activeConfig.damping;
-        const bp=this.belief(g,msg?8:60,msg);msg=bp.messages;
+        const bp=this.belief(g,msg?(this.area>=4900?4:8):(this.area>=4900?40:60),msg);msg=bp.messages;
         if(!bp.done){status=-1;break;}
         const cells=[];
         for(let c=0;c<this.area;c++)if(g[c]<0) {
